@@ -15,7 +15,6 @@ def users():
 
 @views.route('/users/<int:user_id>', methods=['GET'])
 def get_user_by_id(user_id: int):
-    """Get a single user by ID with their followers and following."""
     user = User.query.get(user_id)
     if not user:
         return jsonify({"error": "user not found"}), 404

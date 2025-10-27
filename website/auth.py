@@ -10,7 +10,7 @@ auth = Blueprint('auth', __name__)
 
 @auth.route('/login', methods=['POST'])
 def login():
-    data = request.get_json() or request.form
+    data = request.get_json()
     email = data.get('email')
     password = data.get('password')
     if not email or not password:
@@ -36,7 +36,7 @@ def logout():
 
 @auth.route('/signup', methods=['POST'])
 def sign_up():
-    data = request.get_json() or request.form
+    data = request.get_json()
     email = data.get('email')
     password = data.get('password')
     username = data.get('username')

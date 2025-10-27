@@ -27,7 +27,7 @@ class User(db.Model, UserMixin):
     def to_dict(self):
         try:
             followers_list = [
-                (f.username or f.email or f"id:{f.id}")
+                (f.username)
                 for f in self.followers.all()
             ]
         except Exception:
@@ -36,7 +36,7 @@ class User(db.Model, UserMixin):
         try:
 
             following_list = [
-                (f.username or f.email or f"id:{f.id}")
+                (f.username)
                 for f in self.followed.all()
             ]
         except Exception:
